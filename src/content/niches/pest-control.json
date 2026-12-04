@@ -1,0 +1,42 @@
+{
+  "name": "Pest control",
+  "metaDescription": "Marketing ideas for pest control companies: recurring service plans, seasonal campaigns, review building and neighborhood marketing.",
+  "intro": "Pest control lives on recurring revenue. A customer who signs up for quarterly service is worth many times a one-off treatment, so the best marketing converts emergencies into plans.\n\nCustomers search in a panic when they see ants, mice or wasps, then forget about pests once the problem ends. Your job is to answer quickly, solve the problem, and make the plan feel like an easy way to stop thinking about it.\n\nBrowse ideas that work for every contractor and ones made for pest control, from seasonal reminders to neighborhood service routes.",
+  "faqs": [
+    {
+      "q": "How do pest control companies turn one-time customers into plans?",
+      "a": "Offer the plan at the moment the problem is solved, framed as prevention: a simple quarterly price, what is covered, and an easy way to start today."
+    },
+    {
+      "q": "When should pest control marketing ramp up?",
+      "a": "Ahead of each pest's season: ants and wasps in spring, mosquitos and ticks in summer, rodents in fall. Send reminders to past customers before the first sighting."
+    },
+    {
+      "q": "Do reviews matter for pest control?",
+      "a": "A lot. Customers are letting you into their homes and often searching urgently, so recent reviews that mention speed and friendliness help you win the call."
+    },
+    {
+      "q": "What is the best way to market neighborhood routes?",
+      "a": "Put a short door hanger or card at neighbors' homes after a service, mention the route day, and offer a small discount for joining that day's route."
+    }
+  ],
+  "seasons": [
+    {
+      "name": "Spring",
+      "text": "Ants, wasps and termite swarms."
+    },
+    {
+      "name": "Summer",
+      "text": "Mosquitos, ticks and outdoor treatments."
+    },
+    {
+      "name": "Fall",
+      "text": "Rodent prevention and sealing."
+    },
+    {
+      "name": "Winter",
+      "text": "Plan renewals and indoor pest checks."
+    }
+  ],
+  "status": "published"
+}

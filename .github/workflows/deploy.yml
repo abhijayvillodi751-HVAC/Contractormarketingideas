@@ -1,0 +1,34 @@
+name: Deploy public site to GitHub Pages
+
+# Not used: Vercel builds and deploys this site. Kept as a manual-only option.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      # Set a repository variable BASE_PATH to /Contractor-Marketing-Ideas if the site lives at
+      # username.github.io/Contractor-Marketing-Ideas. Leave it unset for a custom domain.
+      BASE_PATH: ${{ vars.BASE_PATH }}
+      SITE_URL: ${{ vars.SITE_URL }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: withastro/action@v3
+        with:
+          node-version: 22
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

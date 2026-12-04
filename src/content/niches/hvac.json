@@ -1,0 +1,42 @@
+{
+  "name": "HVAC",
+  "metaDescription": "Marketing ideas for HVAC contractors: maintenance plans, tune-up promos, emergency calls and replacement sales, all tested and explained step by step.",
+  "intro": "HVAC is the most seasonal of the trades. Phones go quiet in spring and fall, then explode in the first heat wave or cold snap. The ideas on this page are picked to smooth that curve, so you earn between the peaks and not only during them.\n\nMost of the money in HVAC sits in two places: maintenance plans that bring customers back twice a year, and system replacements that happen once in 12 to 20 years. Good marketing here is about being the name homeowners already trust on the day the system dies.\n\nBelow you will find ideas that work for every contractor, such as asking for reviews, and ideas made only for HVAC, such as tune-up reminders and repair-versus-replace pricing.",
+  "faqs": [
+    {
+      "q": "What is the best way for an HVAC company to get more calls?",
+      "a": "Start with your Google Business Profile, a steady flow of recent reviews, and a service area page for each town you cover. Those three put you in front of homeowners at the moment their system fails. After that, maintenance plans and referral cards keep the phone ringing in the slow months."
+    },
+    {
+      "q": "When should HVAC marketing start for the summer rush?",
+      "a": "Plan tune-up promotions four to six weeks before the first predictable heat wave, and send reminders to past customers first. Emergency-repair ads work best once temperatures are already climbing, so have them built and ready."
+    },
+    {
+      "q": "Are maintenance plans worth marketing?",
+      "a": "Yes. They create recurring income, give you two planned visits a year to spot replacement jobs early, and make customers far less likely to call a competitor when the system breaks."
+    },
+    {
+      "q": "How much should an HVAC contractor spend on marketing?",
+      "a": "Many home service companies spend roughly 5 to 10 percent of revenue, but start smaller and measure. Free ideas such as review requests, customer cards and referral partners often return more than paid ads in the first months."
+    }
+  ],
+  "seasons": [
+    {
+      "name": "Spring",
+      "text": "AC tune-up promos before the first heat wave."
+    },
+    {
+      "name": "Summer",
+      "text": "Emergency-repair ads and same-day service messaging."
+    },
+    {
+      "name": "Fall",
+      "text": "Furnace checks and indoor air quality upsells."
+    },
+    {
+      "name": "Winter",
+      "text": "No-heat emergency campaigns and plan renewals."
+    }
+  ],
+  "status": "published"
+}

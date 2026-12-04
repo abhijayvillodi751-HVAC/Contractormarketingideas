@@ -1,0 +1,42 @@
+{
+  "name": "Landscapers",
+  "metaDescription": "Marketing ideas for landscapers: seasonal contracts, before-and-after photos, neighborhood marketing and recurring maintenance routes.",
+  "intro": "Landscaping is a visual business sold in a narrow window. People hire in spring, remember the neighbor's yard, and judge you on photos. The best marketing for landscapers makes your work visible, and stacks recurring routes so revenue does not reset every year.\n\nBecause customers live near each other, neighborhood-level marketing is especially strong: one great yard can bring in the next five on the street.\n\nBrowse ideas that work for every contractor and ones made for landscapers, from before-and-after posts to seasonal maintenance packages.",
+  "faqs": [
+    {
+      "q": "How do landscapers get customers in the off-season?",
+      "a": "Sell next season early. Offer a small discount for booking spring cleanups and maintenance routes in winter, and run fall services such as leaf cleanup, aeration and holiday lighting."
+    },
+    {
+      "q": "What is the best way for landscapers to use photos?",
+      "a": "Take before and after photos of every job from the same angle, ask permission, and post them to your Google Business Profile and social pages with the neighborhood name."
+    },
+    {
+      "q": "How can landscapers win recurring lawn care contracts?",
+      "a": "Make joining easy: a clear monthly price, a simple start date, and a text or email the first time you finish a visit. Neighbors who see your truck often become the next customers."
+    },
+    {
+      "q": "Do yard signs actually work for landscaping?",
+      "a": "Yes, when they are placed on active jobs with permission. A short sign with your name and number turns your best work into a local ad."
+    }
+  ],
+  "seasons": [
+    {
+      "name": "Spring",
+      "text": "Cleanup packages, mulch, and new maintenance routes."
+    },
+    {
+      "name": "Summer",
+      "text": "Irrigation checks and weekly service upsells."
+    },
+    {
+      "name": "Fall",
+      "text": "Leaf removal, aeration, and bulb planting."
+    },
+    {
+      "name": "Winter",
+      "text": "Early-booking offers, snow plowing if you offer it, and holiday lighting."
+    }
+  ],
+  "status": "published"
+}

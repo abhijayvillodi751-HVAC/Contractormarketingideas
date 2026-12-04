@@ -1,0 +1,42 @@
+{
+  "name": "Roofers",
+  "metaDescription": "Marketing ideas for roofing contractors: storm response, inspection offers, review building and referral partnerships with realtors and insurance agents.",
+  "intro": "A roof is a once-in-a-decade purchase, and homeowners are wary of storm chasers. That makes trust and local proof the heart of roofing marketing: reviews, photos of completed roofs, licenses, and a visible local address.\n\nMany leads arrive after hail or wind storms, so speed and preparation matter. Having a simple inspection offer, financing options and a quick quote process lets you capture work before out-of-town crews arrive.\n\nBelow are ideas that work for every contractor and ones made for roofers, from storm-response playbooks to realtor partnerships.",
+  "faqs": [
+    {
+      "q": "How do roofers get more leads after a storm?",
+      "a": "Prepare before the storm: a ready-to-run inspection offer, a landing page, and a plan to knock on doors or message past customers in affected neighborhoods the same week."
+    },
+    {
+      "q": "How can a roofing company earn trust quickly?",
+      "a": "Show proof: recent reviews, photos from nearby jobs, your license and insurance, and written warranty terms. A homeowner should be able to verify you in a minute."
+    },
+    {
+      "q": "Are free roof inspections a good idea?",
+      "a": "They can be, if you limit them to a clear scope, take photos of any damage, and explain findings without pressure. They work best in neighborhoods with older roofs."
+    },
+    {
+      "q": "Who sends the best referrals to roofers?",
+      "a": "Realtors, home inspectors, insurance agents and general contractors. Contact them monthly with useful updates before asking for work."
+    }
+  ],
+  "seasons": [
+    {
+      "name": "Spring",
+      "text": "Post-winter inspections and leak repairs."
+    },
+    {
+      "name": "Summer",
+      "text": "Storm readiness and replacement campaigns."
+    },
+    {
+      "name": "Fall",
+      "text": "Pre-winter inspections and gutter work."
+    },
+    {
+      "name": "Winter",
+      "text": "Emergency leak response and early-booking spring offers."
+    }
+  ],
+  "status": "published"
+}

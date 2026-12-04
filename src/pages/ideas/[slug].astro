@@ -1,0 +1,19 @@
+---
+import IdeaPage from '../../components/IdeaPage.astro';
+import { getIdeas } from '../../lib/posts';
+
+// Ideas that apply to every contractor live here, once.
+export async function getStaticPaths() {
+  const ideas = await getIdeas();
+  return ideas
+    .filter((i) => i.trades.length === 0)
+    .map((idea) => {
+      const universal = ideas.filter((x) => x.slug !== idea.slug && x.trades.length === 0);
+      const same = universal.filter((x) => x.cat === idea.cat);
+      const other = universal.filter((x) => x.cat !== idea.cat);
+      return { params: { slug: idea.slug }, props: { idea, related: same.concat(other).slice(0, 3) } };
+    });
+}
+const { idea, related } = Astro.props;
+---
+<IdeaPage idea={idea} related={related} />

@@ -1,0 +1,172 @@
+---
+import IdeaCard from './IdeaCard.astro';
+import { CATS, CAT_KEYS, GROUPS, icon } from '../lib/taxonomy';
+import type { Idea } from '../lib/posts';
+const { ideas, trade, tradeField, showSearch = false, heading = 'Browse by what you want to fix', lead = 'Pick a stage of the customer journey, then narrow by category, cost or time.' } = Astro.props as {
+  ideas: Idea[];
+  trade?: string;
+  tradeField?: string;
+  showSearch?: boolean;
+  heading?: string;
+  lead?: string;
+};
+const total = ideas.length;
+const byCat: Record<string, number> = {};
+const byGroup: Record<string, number> = {};
+ideas.forEach((i) => {
+  byCat[i.cat] = (byCat[i.cat] || 0) + 1;
+  byGroup[i.group] = (byGroup[i.group] || 0) + 1;
+});
+const chipCats = CAT_KEYS.filter((k) => byCat[k]);
+const nAll = ideas.filter((i) => i.trades.length === 0).length;
+const nTrade = total - nAll;
+const showScope = nAll > 0 && nTrade > 0;
+const tradeLabel = tradeField ? `${tradeField} specific` : 'Trade-specific';
+---
+<div id="browser">
+<section class="filters" id="ideas"><div class="in">
+  <h2>{heading}</h2>
+  <p class="lead">{lead}</p>
+  {showSearch && (
+    <form class="search light" role="search" data-searchform>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5.5 5.5"/></svg>
+      <input data-q type="search" placeholder="Search ideas, like referrals or estimates" aria-label="Search ideas">
+    </form>
+  )}
+  {showScope && (
+    <div class="seg" role="group" aria-label="Who the idea is for">
+      <button type="button" data-scope="any" aria-pressed="true">Everything <small>{total}</small></button>
+      <button type="button" data-scope="all" aria-pressed="false">For all contractors <small>{nAll}</small></button>
+      <button type="button" data-scope="trade" aria-pressed="false">{tradeLabel} <small>{nTrade}</small></button>
+    </div>
+  )}
+  <div class="tabs" role="group" aria-label="Group">
+    <button class="tab" type="button" data-group="all" aria-pressed="true">All ideas <small>{total}</small></button>
+    {GROUPS.filter((g) => byGroup[g.id]).map((g) => (
+      <button class="tab" type="button" data-group={g.id} aria-pressed="false">{g.name} <small>{byGroup[g.id]}</small></button>
+    ))}
+  </div>
+  <div class="chips" role="group" aria-label="Category">
+    {chipCats.map((k) => (
+      <button class="chip" type="button" data-cat={k} data-chipgroup={CATS[k].group} aria-pressed="false" style={`--c:${CATS[k].color}`}>
+        <span class="dot" set:html={icon(k)} />{CATS[k].name} <small>{byCat[k]}</small>
+      </button>
+    ))}
+  </div>
+  <div class="controls">
+    <label class="field">Cost
+      <select data-f="cost"><option value="any">Any</option><option value="free">Free</option><option value="u100">Under $100</option><option value="m500">$100 to $500</option><option value="p500">Over $500</option></select>
+    </label>
+    <label class="field">Time
+      <select data-f="time"><option value="any">Any</option><option value="quick">Under 4 hrs</option><option value="mid">4 to 8 hrs</option><option value="long">Over 8 hrs</option></select>
+    </label>
+    <label class="field">Sort
+      <select data-f="sort"><option value="new">Newest</option><option value="quick">Quickest to set up</option><option value="cheap">Lowest cost</option></select>
+    </label>
+    <div class="count" aria-live="polite"><span data-count>Showing {total} of {total}</span><button type="button" data-clear hidden>Clear filters</button></div>
+  </div>
+</div></section>
+
+<section><div class="in">
+  <div class="grid" data-grid>
+    {ideas.map((i) => <IdeaCard idea={i} trade={trade} data />)}
+    <div class="empty" data-empty hidden>
+      <h3>{total === 0 ? 'No ideas published yet' : 'No ideas match those filters'}</h3>
+      <p>{total === 0 ? 'Check back soon, new ideas are added every week.' : 'Try a different category, or clear the filters to see everything.'}</p>
+      {total > 0 && <button type="button" data-clear>Clear filters</button>}
+    </div>
+  </div>
+</div></section>
+</div>
+
+<script is:inline>
+(function () {
+  var root = document.getElementById('browser');
+  if (!root) return;
+  var grid = root.querySelector('[data-grid]');
+  var cards = [].slice.call(grid.querySelectorAll('a.card'));
+  var empty = grid.querySelector('[data-empty]');
+  var countEl = root.querySelector('[data-count]');
+  var clearBtns = [].slice.call(root.querySelectorAll('[data-clear]'));
+  var total = cards.length;
+  var S = { scope: 'any', group: 'all', cat: '', q: '', cost: 'any', time: 'any', sort: 'new' };
+
+  // read the address, so a link like /ideas/?cat=referral opens already filtered
+  var sp = new URLSearchParams(location.search);
+  Object.keys(S).forEach(function (k) { if (sp.get(k)) S[k] = sp.get(k); });
+
+  function timeOk(h) {
+    if (S.time === 'any') return true;
+    if (h === '' || h == null) return false;
+    h = Number(h);
+    return (S.time === 'quick' && h < 4) || (S.time === 'mid' && h >= 4 && h <= 8) || (S.time === 'long' && h > 8);
+  }
+
+  function apply(scrollTo) {
+    var q = S.q.trim().toLowerCase();
+    var shown = 0;
+    cards.forEach(function (c) {
+      var ok = true;
+      if (S.scope !== 'any' && c.dataset.scope !== S.scope) ok = false;
+      if (S.group !== 'all' && c.dataset.group !== S.group) ok = false;
+      if (S.cat && c.dataset.cat !== S.cat) ok = false;
+      if (S.cost !== 'any' && c.dataset.cost !== S.cost) ok = false;
+      if (!timeOk(c.dataset.hrs)) ok = false;
+      if (q && c.dataset.text.indexOf(q) < 0) ok = false;
+      c.hidden = !ok;
+      if (ok) shown++;
+    });
+    var order = cards.slice().sort(function (a, b) {
+      var d = b.dataset.date.localeCompare(a.dataset.date);
+      if (S.sort === 'quick') return (Number(a.dataset.hrs || 99) - Number(b.dataset.hrs || 99)) || d;
+      if (S.sort === 'cheap') return (Number(a.dataset.rank) - Number(b.dataset.rank)) || d;
+      return d;
+    });
+    order.forEach(function (c) { grid.insertBefore(c, empty); });
+    empty.hidden = shown !== 0;
+    countEl.textContent = 'Showing ' + shown + ' of ' + total;
+    var active = S.scope !== 'any' || S.group !== 'all' || S.cat || S.q || S.cost !== 'any' || S.time !== 'any';
+    clearBtns[0].hidden = !active;
+
+    [].forEach.call(root.querySelectorAll('.seg [data-scope]'), function (b) { b.setAttribute('aria-pressed', String(b.dataset.scope === S.scope)); });
+    [].forEach.call(root.querySelectorAll('.tab[data-group]'), function (b) { b.setAttribute('aria-pressed', String(b.dataset.group === S.group)); });
+    [].forEach.call(root.querySelectorAll('.chip[data-cat]'), function (b) {
+      b.setAttribute('aria-pressed', String(b.dataset.cat === S.cat));
+      b.hidden = S.group !== 'all' && b.dataset.chipgroup !== S.group;
+    });
+    [].forEach.call(root.querySelectorAll('[data-f]'), function (s) { s.value = S[s.dataset.f]; });
+    [].forEach.call(document.querySelectorAll('[data-q]'), function (i) { if (i.value !== S.q) i.value = S.q; });
+
+    // keep the address in step so the filtered view can be shared
+    var p = new URLSearchParams();
+    var def = { scope: 'any', group: 'all', cat: '', q: '', cost: 'any', time: 'any', sort: 'new' };
+    Object.keys(S).forEach(function (k) { if (S[k] !== def[k]) p.set(k, S[k]); });
+    try { history.replaceState(null, '', location.pathname + (p.toString() ? '?' + p : '') + location.hash); } catch (e) {}
+    if (scrollTo) { var el = document.getElementById('ideas'); if (el) el.scrollIntoView({ behavior: 'smooth' }); }
+  }
+
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest('.seg [data-scope],.tab[data-group],.chip[data-cat],[data-clear],[data-quick]');
+    if (!t) return;
+    if (t.hasAttribute('data-scope')) { S.scope = t.dataset.scope; apply(); }
+    else if (t.hasAttribute('data-group')) { S.group = t.dataset.group; S.cat = ''; apply(); }
+    else if (t.hasAttribute('data-cat')) { S.cat = S.cat === t.dataset.cat ? '' : t.dataset.cat; apply(); }
+    else if (t.hasAttribute('data-quick')) { e.preventDefault(); S.group = 'all'; S.cat = t.dataset.quick; apply(true); }
+    else { S.scope = 'any'; S.group = 'all'; S.cat = ''; S.q = ''; S.cost = 'any'; S.time = 'any'; apply(); }
+  });
+  document.addEventListener('change', function (e) {
+    var f = e.target.dataset && e.target.dataset.f;
+    if (f) { S[f] = e.target.value; apply(); }
+  });
+  document.addEventListener('input', function (e) {
+    if (e.target.hasAttribute && e.target.hasAttribute('data-q')) { S.q = e.target.value; apply(); }
+  });
+  document.addEventListener('submit', function (e) {
+    if (e.target.hasAttribute && e.target.hasAttribute('data-searchform')) {
+      e.preventDefault();
+      var el = document.getElementById('ideas'); if (el) el.scrollIntoView({ behavior: 'smooth' });
+    }
+  });
+  apply();
+})();
+</script>

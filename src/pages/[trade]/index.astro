@@ -1,0 +1,82 @@
+---
+import Base from '../../layouts/Base.astro';
+import IdeaBrowser from '../../components/IdeaBrowser.astro';
+import { getIdeas, getNiches, ideasForTrade, specificFor, isIndexable } from '../../lib/posts';
+import { SITE, SITE_NAME } from '../../lib/site';
+
+export async function getStaticPaths() {
+  const niches = await getNiches();
+  const ideas = await getIdeas();
+  return niches.map((niche) => ({
+    params: { trade: niche.slug },
+    props: {
+      niche,
+      ideas: ideasForTrade(ideas, niche.slug),
+      nSpecific: specificFor(ideas, niche.slug).length,
+      indexable: isIndexable(ideas, niche.slug),
+    },
+  }));
+}
+const { niche, ideas, nSpecific, indexable } = Astro.props;
+const nAll = ideas.length - nSpecific;
+const jsonld = niche.faqs.length
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: niche.faqs.map((f) => ({
+        '@type': 'Question',
+        name: f.q,
+        acceptedAnswer: { '@type': 'Answer', text: f.a },
+      })),
+    }
+  : null;
+---
+<Base
+  title={`Marketing ideas for ${niche.who} | ${SITE_NAME}`}
+  description={niche.description || `Practical marketing ideas for ${niche.who}.`}
+  trade={niche.slug}
+  noindex={!indexable}
+  jsonld={jsonld}
+>
+<section class="hubhead"><div class="in">
+  <span class="eyebrow">{niche.name}</span>
+  <h1>Marketing ideas for {niche.who}</h1>
+  <div class="intro">{niche.intro.map((p) => <p>{p}</p>)}</div>
+  <div class="stats">
+    <span><b>{ideas.length}</b> ideas</span>
+    <span><b>{nAll}</b> for every contractor</span>
+    <span><b>{nSpecific}</b> {niche.field} specific</span>
+  </div>
+</div></section>
+
+{nSpecific === 0 && (
+  <div class="in"><p class="notice">Ideas made just for {niche.who} are on the way. Until then, these ideas work for every contractor.</p></div>
+)}
+
+<IdeaBrowser
+  ideas={ideas}
+  trade={niche.slug}
+  tradeField={niche.field}
+  heading={`Ideas for ${niche.who}`}
+  lead="Filter by what you want to improve, how much it costs, or how long it takes."
+/>
+
+{niche.seasons.length > 0 && (
+  <section class="seasons" id="seasonal"><div class="in"><h2>Seasonal playbook for {niche.who}</h2><div class="sgrid">
+    {niche.seasons.map((s, i) => (
+      <div class="season" style={`--c:${['#17A673', '#F2503C', '#FF8A1F', '#2F7DF6'][i % 4]}`}><h3>{s.name}</h3><p>{s.text}</p></div>
+    ))}
+  </div></div></section>
+)}
+
+{niche.faqs.length > 0 && (
+  <section class="faqs"><div class="in">
+    <h2>Common questions from {niche.who}</h2>
+    <div class="faq-list">
+      {niche.faqs.map((f) => (
+        <details><summary>{f.q}</summary><p>{f.a}</p></details>
+      ))}
+    </div>
+  </div></section>
+)}
+</Base>

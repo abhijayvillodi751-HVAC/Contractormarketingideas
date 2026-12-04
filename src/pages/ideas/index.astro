@@ -1,0 +1,14 @@
+---
+import Base from '../../layouts/Base.astro';
+import IdeaBrowser from '../../components/IdeaBrowser.astro';
+import { getIdeas } from '../../lib/posts';
+import { SITE_NAME } from '../../lib/site';
+const ideas = await getIdeas();
+---
+<Base title={`All marketing ideas for contractors | ${SITE_NAME}`} description="Every contractor marketing idea in one place. Filter by trade, SEO, ads, referrals, sales and more.">
+<section class="page-head"><div class="in">
+  <h1>All ideas</h1>
+  <p>{ideas.length} practical marketing ideas for home service contractors. Filter by category, cost or time to find one you can start this week.</p>
+</div></section>
+<IdeaBrowser ideas={ideas} showSearch heading="Find an idea" />
+</Base>

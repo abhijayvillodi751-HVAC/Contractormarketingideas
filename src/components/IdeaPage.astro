@@ -1,0 +1,68 @@
+---
+import Base from '../layouts/Base.astro';
+import IdeaCard from './IdeaCard.astro';
+import { articleInner, url, ideaPath, shownOn, getNiches, type Idea } from '../lib/posts';
+import { CATS, COST, hrsLabel, fmtDate, nicheInfo } from '../lib/taxonomy';
+import { SITE, SITE_NAME } from '../lib/site';
+
+const { idea, related } = Astro.props as { idea: Idea; related: Idea[] };
+const c = CATS[idea.cat];
+const body = articleInner(idea.html);
+const niches = await getNiches();
+const hubs = new Set(niches.map((n) => n.slug));
+const specific = idea.trades.length > 0;
+const scopeLabel = specific
+  ? idea.trades.map((t) => nicheInfo(t)?.field ?? t).join(' + ') + ' specific'
+  : 'All contractors';
+const homeInfo = idea.home ? nicheInfo(idea.home) : null;
+const bits = [
+  idea.date ? `${fmtDate(idea.date)}, ${idea.date.slice(0, 4)}` : '',
+  idea.hrs != null ? hrsLabel(idea.hrs) : '',
+  idea.cost ? COST[idea.cost].label : '',
+].filter(Boolean);
+const notes = idea.notes.filter((n) => n.howItLooks);
+const jsonld = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: idea.title,
+  description: idea.desc,
+  datePublished: idea.date || undefined,
+  author: { '@type': 'Organization', name: 'Honest HVAC Marketing Agency' },
+  publisher: { '@type': 'Organization', name: SITE_NAME },
+  mainEntityOfPage: `${SITE}/${ideaPath(idea)}`,
+};
+---
+<Base title={`${idea.title} | ${SITE_NAME}`} description={idea.desc} trade={idea.home ?? ''} jsonld={jsonld}>
+<div class="in">
+  {homeInfo && hubs.has(homeInfo.slug)
+    ? <a class="back" href={url(`${homeInfo.slug}/`)}>← {homeInfo.name} ideas</a>
+    : <a class="back" href={url('ideas/')}>← All ideas</a>}
+  <article class="idea" style={`--c:${c.color}`}>
+    <header class="idea-head">
+      <div class="badges"><span class="pill">{c.name}</span><span class:list={['scope', specific ? 'is-trade' : 'is-all']}>{scopeLabel}</span></div>
+      <h1>{idea.title}</h1>
+      <div class="byline">{bits.join(' · ')}</div>
+    </header>
+    <div class="prose" set:html={body} />
+    {notes.length > 0 && (
+      <section class="trade-notes">
+        <h2>How this looks in your trade</h2>
+        <div class="tn-grid">
+          {notes.map((n) => (
+            <div class="tn">
+              <h3>{hubs.has(n.trade) ? <a href={url(`${n.trade}/`)}>{nicheInfo(n.trade)?.name}</a> : nicheInfo(n.trade)?.name}</h3>
+              {n.headline && <p class="tn-head">{n.headline}</p>}
+              <p>{n.howItLooks}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+    )}
+  </article>
+  {related.length > 0 && (
+    <div class="related"><h2>More ideas to try</h2>
+      <div class="grid">{related.map((r) => <IdeaCard idea={r} trade={idea.home ?? undefined} />)}</div>
+    </div>
+  )}
+</div>
+</Base>

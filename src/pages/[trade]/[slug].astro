@@ -1,0 +1,20 @@
+---
+import IdeaPage from '../../components/IdeaPage.astro';
+import { getIdeas, appliesTo } from '../../lib/posts';
+import { isNiche } from '../../lib/taxonomy';
+
+// Ideas that only fit certain trades live under their main trade, once (for example /hvac/some-idea/).
+export async function getStaticPaths() {
+  const ideas = await getIdeas();
+  return ideas
+    .filter((i) => i.home && isNiche(i.home))
+    .map((idea) => {
+      const pool = ideas.filter((x) => x.slug !== idea.slug && appliesTo(x, idea.home!));
+      const same = pool.filter((x) => x.cat === idea.cat);
+      const other = pool.filter((x) => x.cat !== idea.cat);
+      return { params: { trade: idea.home!, slug: idea.slug }, props: { idea, related: same.concat(other).slice(0, 3) } };
+    });
+}
+const { idea, related } = Astro.props;
+---
+<IdeaPage idea={idea} related={related} />

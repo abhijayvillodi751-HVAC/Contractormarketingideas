@@ -1,0 +1,36 @@
+---
+import { CATS, COST, icon, CLOCK, COIN, hrsLabel, fmtDate, nicheInfo } from '../lib/taxonomy';
+import { ideaHref, shownOn, type Idea } from '../lib/posts';
+const { idea, trade, data = false } = Astro.props as { idea: Idea; trade?: string; data?: boolean };
+const c = CATS[idea.cat];
+const shown = shownOn(idea, trade);
+const specific = idea.trades.length > 0;
+const scopeLabel = specific
+  ? idea.trades.map((t) => nicheInfo(t)?.field ?? t).join(' + ') + ' specific'
+  : 'All contractors';
+const attrs = data
+  ? {
+      'data-cat': idea.cat,
+      'data-group': idea.group,
+      'data-scope': specific ? 'trade' : 'all',
+      'data-cost': idea.cost ?? '',
+      'data-rank': idea.cost ? COST[idea.cost].rank : 9,
+      'data-hrs': idea.hrs ?? '',
+      'data-date': idea.date,
+      'data-text': `${shown.title} ${shown.desc} ${c.name} ${scopeLabel}`.toLowerCase(),
+    }
+  : {};
+---
+<a class="card" href={ideaHref(idea)} style={`--c:${c.color}`} {...attrs}>
+  <div class="tile"><span class="pill">{c.name}</span><span class="ico" set:html={icon(idea.cat)} /></div>
+  <div class="body">
+    <span class:list={['scope', specific ? 'is-trade' : 'is-all']}>{scopeLabel}</span>
+    <h3>{shown.title}</h3>
+    <p>{shown.desc}</p>
+    <div class="meta">
+      {idea.hrs != null && <span><Fragment set:html={CLOCK} />{hrsLabel(idea.hrs)}</span>}
+      {idea.cost && <span><Fragment set:html={COIN} />{COST[idea.cost].label}</span>}
+      {idea.date && <span class="date">{fmtDate(idea.date)}</span>}
+    </div>
+  </div>
+</a>

@@ -1,0 +1,55 @@
+---
+import Base from '../layouts/Base.astro';
+import IdeaBrowser from '../components/IdeaBrowser.astro';
+import { getIdeas, getNiches, ideasForTrade, specificFor, url } from '../lib/posts';
+import { CATS, icon } from '../lib/taxonomy';
+import { SITE_NAME } from '../lib/site';
+const ideas = await getIdeas();
+const niches = await getNiches();
+const ncat = new Set(ideas.map((i) => i.cat)).size;
+const popular = (['referral', 'sales', 'seo'] as const).filter((k) => ideas.some((i) => i.cat === k));
+const stack = ['sales', 'referral', 'seo'] as const;
+const palette = ['#2F7DF6', '#17A673', '#F2B600', '#82B91F', '#F2503C', '#E8479B', '#10B7D4', '#7B5CF0'];
+---
+<Base title={`${SITE_NAME}: marketing ideas for HVAC, plumbers, electricians and more`}>
+<section class="hero"><div class="in"><div>
+  <span class="eyebrow">{ideas.length} ideas · {niches.length} trades · {ncat} categories</span>
+  <h1>Marketing ideas that keep your <em>phones ringing</em>, whatever your trade.</h1>
+  <p class="sub">Practical, no-fluff strategies for home service contractors. Start with ideas that work for every trade, then dig into the ones made for yours.</p>
+  <form class="search" role="search" data-searchform>
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5.5 5.5"/></svg>
+    <input data-q type="search" placeholder="Search ideas, like referrals or reviews" aria-label="Search ideas">
+    <button type="submit">Search</button>
+  </form>
+  {popular.length > 0 && (
+    <div class="quick">Popular:
+      {popular.map((k) => <button type="button" data-quick={k}>{CATS[k].name}</button>)}
+    </div>
+  )}
+</div>
+<div class="stack" aria-hidden="true">
+  {stack.map((k) => <div class="mini" style={`--c:${CATS[k].color}`}><i></i><b></b><b></b><Fragment set:html={icon(k)} /></div>)}
+</div></div></section>
+
+{niches.length > 0 && (
+  <section class="trades" id="trades"><div class="in">
+    <h2>Pick your trade</h2>
+    <p class="lead">Every trade gets its own page with a plain-English intro, common questions, and ideas that fit.</p>
+    <div class="tgrid">
+      {niches.map((n, i) => {
+        const total = ideasForTrade(ideas, n.slug).length;
+        const spec = specificFor(ideas, n.slug).length;
+        return (
+          <a class="ttile" href={url(`${n.slug}/`)} style={`--c:${palette[i % palette.length]}`}>
+            <span class="tname">{n.name}</span>
+            <span class="tmeta">{total} ideas{spec > 0 ? ` · ${spec} ${n.field} specific` : ''}</span>
+            <span class="tgo" aria-hidden="true">→</span>
+          </a>
+        );
+      })}
+    </div>
+  </div></section>
+)}
+
+<IdeaBrowser ideas={ideas} heading="Browse every idea" lead="Ideas for all contractors and trade-specific ones in one place. Filter by who it is for, what it fixes, cost or time." />
+</Base>
